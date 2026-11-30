@@ -21,7 +21,7 @@ The nginx master runs as root and opens its access and error logs in `/var/log/n
 
 ## Sandbox
 
-The service runs as the worker user with `ProtectSystem=strict` (only the log directory is writable), no network (`PrivateNetwork`, `AF_UNIX` only), `NoNewPrivileges` and `MemoryDenyWriteExecute`. It parses untrusted text and nothing else; there is no `unsafe` beyond taking the socket from systemd.
+The service runs as the worker user with `ProtectSystem=strict` (only the log directory is writable), no network (`PrivateNetwork`, `AF_UNIX` only), no capabilities, `PrivateUsers`, `NoNewPrivileges`, `MemoryDenyWriteExecute` and a system call filter (`@system-service` without `@privileged` and `@resources`). `systemd-analyze security` rates it 0.2. It parses untrusted text and nothing else; there is no `unsafe` beyond taking the socket from systemd.
 
 ## Availability
 
