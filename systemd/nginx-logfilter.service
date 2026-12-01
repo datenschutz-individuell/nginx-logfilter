@@ -30,6 +30,22 @@ RestrictAddressFamilies=AF_UNIX
 MemoryDenyWriteExecute=yes
 LockPersonality=yes
 SystemCallArchitectures=native
+CapabilityBoundingSet=
+PrivateUsers=yes
+PrivateDevices=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RemoveIPC=yes
+IPAddressDeny=any
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
 
 [Install]
 WantedBy=multi-user.target

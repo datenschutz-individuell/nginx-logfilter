@@ -28,6 +28,7 @@ clippy pedantic must be clean. Unit tests live next to the code in each module.
 
 - **No dependencies.** Anything that needs a crate needs a reason in `REVIEW.md` first.
 - **The tag is the only input that reaches a path.** It is validated in `syslog::parse`, nowhere else; keep it that way.
+- **System call filter.** The unit allows `@system-service` without `@privileged` and `@resources`; a call outside it fails with `EPERM`. Code that needs one extends `SystemCallFilter=` and says why in the commit.
 - **Lean towards removing.** A missed address is a privacy leak, a removed word is cosmetic.
 - **Version** lives in `Cargo.toml` (and `Cargo.lock`); every release gets a `CHANGELOG.md` section (Keep a Changelog, SemVer).
 - **SPDX headers** (`CC0-1.0`) on source and unit files.

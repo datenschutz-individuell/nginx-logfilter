@@ -39,6 +39,13 @@ The units assume nginx workers run as `http` (Arch Linux). On Debian and Ubuntu,
 
 Then switch each `error_log` to the syslog form above and reload nginx.
 
+**Sandbox.** The service unit is strict (`systemd-analyze security` rates it 0.2). Where a setup differs, relax it in a drop-in (`systemctl edit nginx-logfilter.service`):
+
+- **Another log directory** (second argument): add `ReadWritePaths=` for it. `ProtectSystem=strict` makes everything else read-only, and `ProtectHome=yes` hides `/home`, `/root` and `/run/user`.
+- **No user namespaces** (`user.max_user_namespaces=0`, a kernel without them, some containers): the service fails with `status=217/USER`. Set `PrivateUsers=no`.
+- **Older systemd:** it skips settings it does not know, with a warning. The service starts with less protection. `ProtectProc=` and `ProcSubset=` need systemd 247, `ProtectClock=` 245, `ProtectKernelLogs=` 244.
+- **Containers:** without eBPF cgroup support, `IPAddressDeny=` has no effect. `PrivateNetwork=` and `RestrictAddressFamilies=AF_UNIX` still keep the service off the network.
+
 **Do not** point the service at `/var/log/nginx` or make that directory writable for the worker user. The nginx master opens its logs there as root; a directory the workers can write to lets them redirect those writes with a symlink (CVE-2016-1247). See [`doc/threat-model.md`](doc/threat-model.md).
 
 ## Check

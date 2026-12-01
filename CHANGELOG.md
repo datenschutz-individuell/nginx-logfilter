@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- systemd unit: no capabilities, a system call filter, private users and devices, and the remaining `Protect*`/`Restrict*` settings (`systemd-analyze security` 6.2 → 0.2). `PrivateUsers=` needs user namespaces; the README lists where a setup needs a drop-in
+
 ## [1.0.1] - 2026-11-02
 
 ### Fixed
